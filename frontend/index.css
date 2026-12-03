@@ -1,3 +1,36 @@
-h1{
-    color:pink;
+.card
+{
+    border: 2px solid black;
+    border-radius: 30px;
+    overflow: hidden;
+    width: 350px;
+    text-align: center;
+    margin-top: auto;
+    margin-bottom: auto;
+    margin: auto;
+}
+.card button{
+    padding:10px;
+    width:60%;
+    border: 1px solid black;
+    border-radius: 30px;
+}
+
+.card button:hover{
+    background-color: chartreuse;
+}
+
+.background
+{
+    background-color: rgb(173, 228, 230);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+
+.card img
+{
+    width: 100%;
 }
