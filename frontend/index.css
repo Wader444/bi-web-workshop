@@ -1,3 +1,8 @@
+body {
+    background-color: #f2f2f2;
+    padding:0px;
+}
+
 .card
 {
     border: 2px solid black;
@@ -5,32 +10,52 @@
     overflow: hidden;
     width: 350px;
     text-align: center;
-    margin-top: auto;
-    margin-bottom: auto;
     margin: auto;
+
 }
 .card button{
     padding:10px;
     width:60%;
     border: 1px solid black;
     border-radius: 30px;
+    margin-bottom: 10px;
 }
 
 .card button:hover{
     background-color: chartreuse;
-}
 
-.background
-{
-    background-color: rgb(173, 228, 230);
-    height: 100vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
 }
-
 
 .card img
 {
     width: 100%;
 }
+
+.navbar {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  background-color: white;
+  border: 2px solid black;
+  border-radius: 30px;
+  padding: 15px 30px;
+  max-width: px;
+  margin: 20px auto 40px auto;
+  box-shadow: 4px 4px 0px black;
+}
+
+.navbar a {
+  text-decoration: none;
+  color: #333333;
+  font-weight: bold;
+  padding: 8px 18px;
+  border-radius: 20px;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.navbar a:hover {
+  background-color: chartreuse;
+  color: black;
+  transform: translateY(-2px);
+}
+
