@@ -27,17 +27,25 @@ function toggleImage(){
 }
 
 function RandomUser(){
-    var url="https://randomuser.me/api/";
-    fetch(url)
-        .then(response => response.json())
+    var apiBase = window.location.protocol === "file:" ? "http://localhost:5000" : "";
+    fetch(apiBase + "/api/users/randomuser")
+        .then(response => {
+            if (!response.ok) {
+                throw new Error("Request failed with status " + response.status);
+            }
+            return response.json();
+        })
         .then(data => {
             var image=document.getElementById("user-image");
             var name=document.getElementById("user-name");
             var gender=document.getElementById("user-gender");
 
-            image.src=data.results[0].picture.medium;
-            name.innerHTML=data.results[0].name.first + " " + data.results[0].name.last;
-            gender.innerHTML=data.results[0].gender;
-        }); 
-        
+            image.src=data.image || "john.png";
+            name.textContent=data.name;
+            gender.textContent=data.gender;
+        })
+        .catch(error => {
+            console.error("Could not load a random user:", error);
+            alert("Could not load a random user. Check that the server is running.");
+        });
 }
